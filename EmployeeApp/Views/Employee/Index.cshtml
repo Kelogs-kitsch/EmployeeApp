@@ -1,0 +1,41 @@
+﻿@model IEnumerable<EmployeeApp.Models.Employee>
+@{
+    ViewData["Title"] = "Employees";
+}
+<h1>Employees</h1>
+
+<form method="get" asp-action="Index" class="form-inline mb-3">
+    <input type="text" name="searchString" value="@Context.Request.Query["searchString"]" placeholder="Search" class="form-control mr-2" />
+    <button type="submit" class="btn btn-primary">Search</button>
+    <a asp-action="Create" class="btn btn-success ml-2">Create New</a>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>First name</th>
+            <th>Last name</th>
+            <th>Email</th>
+            <th>Position</th>
+            <th>Hire date</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.FirstName</td>
+                <td>@item.LastName</td>
+                <td>@item.Email</td>
+                <td>@item.Position</td>
+                <td>@item.HireDate.ToString("yyyy-MM-dd")</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                    <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
