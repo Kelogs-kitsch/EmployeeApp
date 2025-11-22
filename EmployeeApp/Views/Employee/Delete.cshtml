@@ -1,0 +1,30 @@
+﻿@model EmployeeApp.Models.Employee
+@{
+    ViewData["Title"] = "Delete Employee";
+}
+<div class="container">
+    <h2 class="mb-4">Delete Employee</h2>
+
+    <div class="card shadow-sm p-4 mb-4">
+        <h5>Are you sure you want to delete this employee?</h5>
+        <dl class="row mt-3">
+            <dt class="col-sm-3">First Name</dt>
+            <dd class="col-sm-9">@Model.FirstName</dd>
+
+            <dt class="col-sm-3">Last Name</dt>
+            <dd class="col-sm-9">@Model.LastName</dd>
+
+            <dt class="col-sm-3">Email</dt>
+            <dd class="col-sm-9">@Model.Email</dd>
+
+            <dt class="col-sm-3">Position</dt>
+            <dd class="col-sm-9">@Model.Position</dd>
+        </dl>
+
+        <form asp-action="DeleteConfirmed" method="post" class="d-flex justify-content-end mt-3">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger me-2">Delete</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
